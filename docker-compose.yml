@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: careerverse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: careerverse
+      POSTGRES_PASSWORD: careerverse_dev_pw
+      POSTGRES_DB: careerverse
+    ports:
+      - "5432:5432"
+    volumes:
+      - careerverse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U careerverse -d careerverse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: careerverse-backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://careerverse:careerverse_dev_pw@postgres:5432/careerverse
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend/storage:/app/storage
+      - ./ml/artifacts:/ml/artifacts:ro
+
+  frontend:
+    build: ./frontend
+    container_name: careerverse-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  careerverse_pgdata:

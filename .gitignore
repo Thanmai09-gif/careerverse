@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+
+# Local storage & databases
+backend/storage/
+*.db
+*.sqlite3
+*.faiss
+
+# Raw & large datasets (keep small trained artifacts tracked for deployment!)
+data/raw/*
+!data/raw/.gitkeep
+ml/artifacts/*.pkl
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.log
+.runtime_logs/

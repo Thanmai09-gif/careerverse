@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-29T16:29:47.419310+00:00",
+  "is_synthetic": true,
+  "dataset_note": "SYNTHETIC benchmark derived from 15 O*NET-referenced career profiles with Gaussian noise (sigma=0.22). Metrics validate ML pipeline integrity only and DO NOT represent real-world student placement prediction accuracy.",
+  "n_samples": 1800,
+  "n_train": 1440,
+  "n_test": 360,
+  "n_classes": 15,
+  "random_state": 42,
+  "feature_names": [
+    "riasec_R",
+    "riasec_I",
+    "riasec_A",
+    "riasec_S",
+    "riasec_E",
+    "riasec_C",
+    "apt_logical",
+    "apt_numerical",
+    "apt_analytical",
+    "apt_verbal",
+    "apt_problem_solving",
+    "domain_programming",
+    "domain_data_db",
+    "domain_analytics_bi",
+    "domain_ml_ai",
+    "domain_web_backend",
+    "domain_cloud_devops",
+    "domain_core_cs",
+    "domain_cybersecurity",
+    "domain_soft_skills"
+  ],
+  "models": {
+    "LogisticRegression": {
+      "cv_macro_f1_mean": 0.7775,
+      "cv_macro_f1_std": 0.0239,
+      "test_accuracy": 0.8028,
+      "test_macro_precision": 0.81,
+      "test_macro_recall": 0.8028,
+      "test_macro_f1": 0.8024,
+      "test_roc_auc_ovr": 0.9894
+    },
+    "RandomForest": {
+      "cv_macro_f1_mean": 0.7339,
+      "cv_macro_f1_std": 0.0189,
+      "test_accuracy": 0.7472,
+      "test_macro_precision": 0.7507,
+      "test_macro_recall": 0.7472,
+      "test_macro_f1": 0.7463,
+      "test_roc_auc_ovr": 0.9797
+    },
+    "XGBoost": {
+      "cv_macro_f1_mean": 0.7296,
+      "cv_macro_f1_std": 0.0134,
+      "test_accuracy": 0.7639,
+      "test_macro_precision": 0.7678,
+      "test_macro_recall": 0.7639,
+      "test_macro_f1": 0.7634,
+      "test_roc_auc_ovr": 0.977
+    }
+  },
+  "selected_model": "LogisticRegression",
+  "selected_model_version": "LogisticRegression-synthetic-v1.0",
+  "kmeans": {
+    "best_k": 2,
+    "silhouette_by_k": {
+      "2": 0.1412,
+      "3": 0.1048,
+      "4": 0.0979,
+      "5": 0.0902,
+      "6": 0.0911,
+      "7": 0.0939,
+      "8": 0.0968
+    },
+    "best_silhouette": 0.1412,
+    "davies_bouldin_index": 2.276,
+    "cluster_archetypes": {
+      "0": "Product Analyst & Business Intelligence Analyst Track",
+      "1": "DevOps Engineer & Machine Learning Engineer Track"
+    }
+  }
+}

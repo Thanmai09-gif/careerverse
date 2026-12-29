@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-29T16:32:10.255447+00:00",
+  "benchmark_note": "4 manually graded student personas x 20 curated job descriptions (relevance 0/1/2).",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "ablation": {
+    "keyword_only": {
+      "precision_at_5": 0.85,
+      "recall_at_5": 0.8542,
+      "ndcg_at_5": 0.9745
+    },
+    "semantic_only": {
+      "precision_at_5": 0.7,
+      "recall_at_5": 0.6875,
+      "ndcg_at_5": 0.8667
+    },
+    "hybrid_55_15_30": {
+      "precision_at_5": 0.85,
+      "recall_at_5": 0.8542,
+      "ndcg_at_5": 0.9745
+    }
+  }
+}

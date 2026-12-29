@@ -1,0 +1,409 @@
+[
+  {
+    "title": "Data Analyst",
+    "onet_soc_code": "15-2051.01",
+    "domain_category": "Data & Analytics",
+    "description": "Transforms raw datasets into actionable business insights using SQL, Python, statistics, and interactive dashboards.",
+    "riasec_profile": {"R": 0.2, "I": 0.85, "A": 0.35, "S": 0.45, "E": 0.55, "C": 0.85},
+    "aptitude_weights": {"logical": 0.2, "numerical": 0.3, "analytical": 0.3, "verbal": 0.1, "problem_solving": 0.1},
+    "experience_band": "Entry / Fresher",
+    "competencies": [
+      {"skill": "SQL", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "Python", "required": 3.0, "weight": 1.2, "core": true},
+      {"skill": "Pandas", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Excel", "required": 4.0, "weight": 1.2, "core": true},
+      {"skill": "Statistics", "required": 3.5, "weight": 1.3, "core": true},
+      {"skill": "Exploratory Data Analysis", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Data Visualization", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Power BI", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Tableau", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Business Acumen", "required": 3.5, "weight": 1.1, "core": false},
+      {"skill": "Communication", "required": 3.5, "weight": 1.0, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Foundations", "skills": ["SQL", "Excel", "Statistics"], "milestone": "Clean and analyze a public sales dataset using SQL CTEs and pivot tables."},
+      {"stage": 2, "title": "Programmatic Analysis", "skills": ["Python", "Pandas", "Exploratory Data Analysis"], "milestone": "Publish an EDA Jupyter notebook answering 5 business questions."},
+      {"stage": 3, "title": "Visual Storytelling", "skills": ["Data Visualization", "Power BI", "Tableau"], "milestone": "Build an interactive executive KPI dashboard."},
+      {"stage": 4, "title": "Industry Readiness", "skills": ["Business Acumen", "Communication"], "milestone": "Present a case study with A/B test hypotheses and measurable recommendations."}
+    ]
+  },
+  {
+    "title": "Data Scientist",
+    "onet_soc_code": "15-2051.00",
+    "domain_category": "AI & Data Science",
+    "description": "Builds predictive models, conducts statistical experiments, and communicates data-driven solutions to complex problems.",
+    "riasec_profile": {"R": 0.3, "I": 0.95, "A": 0.3, "S": 0.35, "E": 0.45, "C": 0.7},
+    "aptitude_weights": {"logical": 0.25, "numerical": 0.25, "analytical": 0.25, "verbal": 0.1, "problem_solving": 0.15},
+    "experience_band": "Entry / Fresher",
+    "competencies": [
+      {"skill": "Python", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "SQL", "required": 3.5, "weight": 1.3, "core": true},
+      {"skill": "Statistics", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Linear Algebra", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Pandas", "required": 4.0, "weight": 1.2, "core": true},
+      {"skill": "NumPy", "required": 3.5, "weight": 1.1, "core": true},
+      {"skill": "Exploratory Data Analysis", "required": 4.0, "weight": 1.2, "core": true},
+      {"skill": "Machine Learning", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "Scikit-learn", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Feature Engineering", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Model Evaluation", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "XGBoost", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Data Visualization", "required": 3.5, "weight": 1.0, "core": false},
+      {"skill": "Communication", "required": 3.5, "weight": 1.0, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Math & Data Core", "skills": ["Python", "SQL", "Statistics", "Linear Algebra"], "milestone": "Complete hypothesis testing & SQL window-function labs."},
+      {"stage": 2, "title": "Wrangling & EDA", "skills": ["Pandas", "NumPy", "Exploratory Data Analysis", "Data Visualization"], "milestone": "Build a reproducible EDA & missing-value audit."},
+      {"stage": 3, "title": "Classical ML", "skills": ["Machine Learning", "Scikit-learn", "Feature Engineering", "XGBoost"], "milestone": "Train and compare 3 models using leak-free CV pipelines."},
+      {"stage": 4, "title": "Evaluation & Storytelling", "skills": ["Model Evaluation", "Communication"], "milestone": "Deliver a confusion-matrix, ROC-AUC, and error-analysis report."}
+    ]
+  },
+  {
+    "title": "Machine Learning Engineer",
+    "onet_soc_code": "15-2051.02",
+    "domain_category": "AI & Data Science",
+    "description": "Productionizes machine learning systems by combining modeling rigor, software engineering, APIs, and MLOps tooling.",
+    "riasec_profile": {"R": 0.55, "I": 0.9, "A": 0.25, "S": 0.25, "E": 0.35, "C": 0.65},
+    "aptitude_weights": {"logical": 0.25, "numerical": 0.2, "analytical": 0.2, "verbal": 0.05, "problem_solving": 0.3},
+    "experience_band": "Entry / Junior",
+    "competencies": [
+      {"skill": "Python", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Machine Learning", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "Scikit-learn", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Deep Learning", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Feature Engineering", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Model Evaluation", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "XGBoost", "required": 3.5, "weight": 1.1, "core": false},
+      {"skill": "FastAPI", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Docker", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "MLOps", "required": 3.0, "weight": 1.1, "core": false},
+      {"skill": "Git & GitHub", "required": 3.5, "weight": 1.0, "core": true},
+      {"skill": "Data Structures & Algorithms", "required": 3.5, "weight": 1.1, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Engineering & ML Core", "skills": ["Python", "Git & GitHub", "Data Structures & Algorithms", "Machine Learning"], "milestone": "Write modular Python ML pipelines with tests."},
+      {"stage": 2, "title": "Modeling Mastery", "skills": ["Scikit-learn", "XGBoost", "Feature Engineering", "Deep Learning"], "milestone": "Benchmark tabular & neural models cleanly."},
+      {"stage": 3, "title": "Serving & Containers", "skills": ["FastAPI", "Docker"], "milestone": "Serve a serialized model behind a validated Dockerized REST API."},
+      {"stage": 4, "title": "Production MLOps", "skills": ["Model Evaluation", "MLOps"], "milestone": "Add experiment tracking, drift checks, and automated CI tests."}
+    ]
+  },
+  {
+    "title": "AI / NLP Engineer",
+    "onet_soc_code": "15-1299.09",
+    "domain_category": "AI & Data Science",
+    "description": "Designs NLP pipelines, dense retrieval systems, RAG architectures, and grounded LLM-powered applications.",
+    "riasec_profile": {"R": 0.4, "I": 0.95, "A": 0.45, "S": 0.3, "E": 0.4, "C": 0.55},
+    "aptitude_weights": {"logical": 0.2, "numerical": 0.15, "analytical": 0.25, "verbal": 0.2, "problem_solving": 0.2},
+    "experience_band": "Entry / Junior",
+    "competencies": [
+      {"skill": "Python", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Natural Language Processing", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Large Language Models", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "RAG & Vector Search", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "Deep Learning", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Machine Learning", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Model Evaluation", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "FastAPI", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "REST APIs", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Git & GitHub", "required": 3.0, "weight": 0.9, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Python & Text Processing", "skills": ["Python", "Machine Learning", "Git & GitHub"], "milestone": "Build a spaCy entity extraction script."},
+      {"stage": 2, "title": "Modern NLP", "skills": ["Natural Language Processing", "Deep Learning"], "milestone": "Evaluate dense sentence embeddings on semantic similarity."},
+      {"stage": 3, "title": "LLMs & RAG", "skills": ["Large Language Models", "RAG & Vector Search"], "milestone": "Ship a citation-grounded FAISS RAG assistant."},
+      {"stage": 4, "title": "Serving & Eval", "skills": ["Model Evaluation", "FastAPI", "REST APIs"], "milestone": "Benchmark Hit@K, MRR, and out-of-scope refusal accuracy."}
+    ]
+  },
+  {
+    "title": "Business Intelligence Analyst",
+    "onet_soc_code": "15-2051.03",
+    "domain_category": "Data & Analytics",
+    "description": "Connects organizational databases to BI dashboards, automated KPI reporting, and decision-support models.",
+    "riasec_profile": {"R": 0.15, "I": 0.7, "A": 0.4, "S": 0.55, "E": 0.7, "C": 0.9},
+    "aptitude_weights": {"logical": 0.15, "numerical": 0.3, "analytical": 0.3, "verbal": 0.15, "problem_solving": 0.1},
+    "experience_band": "Entry / Fresher",
+    "competencies": [
+      {"skill": "SQL", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "Power BI", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Tableau", "required": 3.5, "weight": 1.2, "core": false},
+      {"skill": "Excel", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Data Modeling", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Data Warehousing", "required": 3.0, "weight": 1.1, "core": false},
+      {"skill": "Data Visualization", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Business Acumen", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Communication", "required": 4.0, "weight": 1.1, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Query & Spreadsheet Mastery", "skills": ["SQL", "Excel"], "milestone": "Design KPI scorecards with SQL views."},
+      {"stage": 2, "title": "Star Schema & Warehousing", "skills": ["Data Modeling", "Data Warehousing"], "milestone": "Model a retail fact/dimension warehouse schema."},
+      {"stage": 3, "title": "BI Dashboards", "skills": ["Power BI", "Tableau", "Data Visualization"], "milestone": "Deliver drill-through revenue & churn dashboards."},
+      {"stage": 4, "title": "Executive Impact", "skills": ["Business Acumen", "Communication"], "milestone": "Write a decision memo quantifying metric drivers."}
+    ]
+  },
+  {
+    "title": "Data Engineer",
+    "onet_soc_code": "15-1243.00",
+    "domain_category": "Data & Analytics",
+    "description": "Builds reliable ETL/ELT pipelines, data warehouses, and scalable storage architectures supporting analytics and ML.",
+    "riasec_profile": {"R": 0.6, "I": 0.8, "A": 0.15, "S": 0.25, "E": 0.3, "C": 0.8},
+    "aptitude_weights": {"logical": 0.25, "numerical": 0.2, "analytical": 0.2, "verbal": 0.05, "problem_solving": 0.3},
+    "experience_band": "Entry / Junior",
+    "competencies": [
+      {"skill": "SQL", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Python", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "PostgreSQL", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "ETL", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "Data Modeling", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Data Warehousing", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Apache Spark", "required": 3.0, "weight": 1.1, "core": false},
+      {"skill": "Cloud Platforms", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Docker", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Git & GitHub", "required": 3.5, "weight": 1.0, "core": true}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Relational Foundations", "skills": ["SQL", "PostgreSQL", "Data Modeling"], "milestone": "Build a normalized OLTP schema with indexing."},
+      {"stage": 2, "title": "Pipeline Engineering", "skills": ["Python", "ETL", "Git & GitHub"], "milestone": "Create an automated idempotent ETL pipeline."},
+      {"stage": 3, "title": "Warehouse & Scale", "skills": ["Data Warehousing", "Apache Spark"], "milestone": "Transform partitioned batch data with PySpark."},
+      {"stage": 4, "title": "Cloud & Ops", "skills": ["Cloud Platforms", "Docker"], "milestone": "Containerize and schedule the pipeline cleanly."}
+    ]
+  },
+  {
+    "title": "Backend Developer",
+    "onet_soc_code": "15-1252.00",
+    "domain_category": "Software Engineering",
+    "description": "Engineers resilient server-side APIs, relational/NoSQL databases, authentication, and scalable backend services.",
+    "riasec_profile": {"R": 0.5, "I": 0.8, "A": 0.25, "S": 0.3, "E": 0.35, "C": 0.75},
+    "aptitude_weights": {"logical": 0.3, "numerical": 0.15, "analytical": 0.15, "verbal": 0.05, "problem_solving": 0.35},
+    "experience_band": "Entry / Fresher",
+    "competencies": [
+      {"skill": "Python", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "FastAPI", "required": 3.5, "weight": 1.2, "core": false},
+      {"skill": "Java", "required": 3.5, "weight": 1.0, "core": false},
+      {"skill": "Node.js", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "REST APIs", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "SQL", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "PostgreSQL", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Authentication & JWT", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Data Structures & Algorithms", "required": 4.0, "weight": 1.2, "core": true},
+      {"skill": "Git & GitHub", "required": 3.5, "weight": 1.0, "core": true},
+      {"skill": "Docker", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Automated Testing", "required": 3.5, "weight": 1.1, "core": true}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Core Programming & CS", "skills": ["Python", "Data Structures & Algorithms", "Git & GitHub"], "milestone": "Solve 50 core DSA problems with clean unit tests."},
+      {"stage": 2, "title": "APIs & Databases", "skills": ["REST APIs", "FastAPI", "SQL", "PostgreSQL"], "milestone": "Ship a CRUD REST API with Alembic migrations."},
+      {"stage": 3, "title": "Security & Reliability", "skills": ["Authentication & JWT", "Automated Testing"], "milestone": "Add RBAC, validation, and pytest integration coverage."},
+      {"stage": 4, "title": "Deployment", "skills": ["Docker"], "milestone": "Dockerize API + Postgres with healthchecks."}
+    ]
+  },
+  {
+    "title": "Full-Stack Developer",
+    "onet_soc_code": "15-1254.00",
+    "domain_category": "Software Engineering",
+    "description": "Delivers end-to-end web applications spanning responsive TypeScript/React interfaces, APIs, and persistent databases.",
+    "riasec_profile": {"R": 0.45, "I": 0.75, "A": 0.65, "S": 0.4, "E": 0.45, "C": 0.6},
+    "aptitude_weights": {"logical": 0.25, "numerical": 0.1, "analytical": 0.15, "verbal": 0.15, "problem_solving": 0.35},
+    "experience_band": "Entry / Fresher",
+    "competencies": [
+      {"skill": "JavaScript", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "TypeScript", "required": 3.5, "weight": 1.3, "core": true},
+      {"skill": "HTML & CSS", "required": 4.0, "weight": 1.2, "core": true},
+      {"skill": "React", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "REST APIs", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Node.js", "required": 3.5, "weight": 1.1, "core": false},
+      {"skill": "FastAPI", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "SQL", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "PostgreSQL", "required": 3.5, "weight": 1.1, "core": true},
+      {"skill": "Authentication & JWT", "required": 3.5, "weight": 1.1, "core": true},
+      {"skill": "Git & GitHub", "required": 3.5, "weight": 1.0, "core": true}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Web Fundamentals", "skills": ["HTML & CSS", "JavaScript", "Git & GitHub"], "milestone": "Build a responsive portfolio site with accessible forms."},
+      {"stage": 2, "title": "Frontend Architecture", "skills": ["TypeScript", "React"], "milestone": "Create a typed React SPA with routing and state."},
+      {"stage": 3, "title": "Backend & DB", "skills": ["REST APIs", "Node.js", "SQL", "PostgreSQL"], "milestone": "Connect React to a persistent Postgres REST API."},
+      {"stage": 4, "title": "Production Auth", "skills": ["Authentication & JWT"], "milestone": "Add login, protected routes, and deployment docs."}
+    ]
+  },
+  {
+    "title": "Software Engineer",
+    "onet_soc_code": "15-1252.01",
+    "domain_category": "Software Engineering",
+    "description": "Applies strong CS fundamentals, DSA, OOP, testing, and system design to build reliable general-purpose software.",
+    "riasec_profile": {"R": 0.5, "I": 0.85, "A": 0.3, "S": 0.35, "E": 0.35, "C": 0.7},
+    "aptitude_weights": {"logical": 0.3, "numerical": 0.15, "analytical": 0.15, "verbal": 0.05, "problem_solving": 0.35},
+    "experience_band": "Entry / Fresher",
+    "competencies": [
+      {"skill": "Data Structures & Algorithms", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Object-Oriented Programming", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Python", "required": 3.5, "weight": 1.2, "core": false},
+      {"skill": "Java", "required": 3.5, "weight": 1.2, "core": false},
+      {"skill": "C++", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Operating Systems", "required": 3.5, "weight": 1.1, "core": true},
+      {"skill": "SQL", "required": 3.5, "weight": 1.1, "core": true},
+      {"skill": "Git & GitHub", "required": 3.5, "weight": 1.1, "core": true},
+      {"skill": "Automated Testing", "required": 3.5, "weight": 1.1, "core": true},
+      {"skill": "System Design", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Team Collaboration", "required": 3.5, "weight": 1.0, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Language & OOP", "skills": ["Python", "Java", "Object-Oriented Programming"], "milestone": "Design a clean modular CLI application with SOLID patterns."},
+      {"stage": 2, "title": "DSA & Core CS", "skills": ["Data Structures & Algorithms", "Operating Systems", "SQL"], "milestone": "Master trees, graphs, DP, concurrency, and joins."},
+      {"stage": 3, "title": "Quality Engineering", "skills": ["Git & GitHub", "Automated Testing"], "milestone": "Maintain a PR-reviewed project with CI tests."},
+      {"stage": 4, "title": "Design & Scale", "skills": ["System Design", "Team Collaboration"], "milestone": "Author an architecture doc for a scalable service."}
+    ]
+  },
+  {
+    "title": "Cloud Engineer",
+    "onet_soc_code": "15-1241.00",
+    "domain_category": "Cloud & Security",
+    "description": "Provisions, secures, and optimizes cloud compute, networking, storage, and containerized infrastructure.",
+    "riasec_profile": {"R": 0.7, "I": 0.75, "A": 0.15, "S": 0.3, "E": 0.35, "C": 0.8},
+    "aptitude_weights": {"logical": 0.25, "numerical": 0.15, "analytical": 0.2, "verbal": 0.1, "problem_solving": 0.3},
+    "experience_band": "Entry / Junior",
+    "competencies": [
+      {"skill": "Cloud Platforms", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "Operating Systems", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Computer Networks", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Docker", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Kubernetes", "required": 3.0, "weight": 1.1, "core": false},
+      {"skill": "Terraform", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "CI/CD", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Monitoring & Observability", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Python", "required": 3.0, "weight": 1.0, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Linux & Networking", "skills": ["Operating Systems", "Computer Networks"], "milestone": "Configure SSH, firewalls, DNS, and systemd services."},
+      {"stage": 2, "title": "Cloud Core", "skills": ["Cloud Platforms", "Python"], "milestone": "Deploy a VPC, IAM role, object store, and managed DB."},
+      {"stage": 3, "title": "Containers & IaC", "skills": ["Docker", "Terraform", "Kubernetes"], "milestone": "Provision a containerized service via Terraform."},
+      {"stage": 4, "title": "Automation & Ops", "skills": ["CI/CD", "Monitoring & Observability"], "milestone": "Add deployment pipelines and uptime alerts."}
+    ]
+  },
+  {
+    "title": "DevOps Engineer",
+    "onet_soc_code": "15-1299.08",
+    "domain_category": "Cloud & Security",
+    "description": "Bridges development and operations via automated CI/CD, container orchestration, IaC, and observability.",
+    "riasec_profile": {"R": 0.75, "I": 0.75, "A": 0.15, "S": 0.35, "E": 0.4, "C": 0.8},
+    "aptitude_weights": {"logical": 0.25, "numerical": 0.15, "analytical": 0.2, "verbal": 0.1, "problem_solving": 0.3},
+    "experience_band": "Entry / Junior",
+    "competencies": [
+      {"skill": "Operating Systems", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Git & GitHub", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "CI/CD", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Docker", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Kubernetes", "required": 3.5, "weight": 1.2, "core": false},
+      {"skill": "Terraform", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Cloud Platforms", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Monitoring & Observability", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Automated Testing", "required": 3.0, "weight": 1.0, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Linux & Version Control", "skills": ["Operating Systems", "Git & GitHub"], "milestone": "Automate log cleanup and repo checks with shell scripts."},
+      {"stage": 2, "title": "CI/CD & Containers", "skills": ["Docker", "CI/CD", "Automated Testing"], "milestone": "Create a GitHub Actions pipeline running tests and builds."},
+      {"stage": 3, "title": "Orchestration & IaC", "skills": ["Kubernetes", "Terraform", "Cloud Platforms"], "milestone": "Deploy multi-container app manifests cleanly."},
+      {"stage": 4, "title": "Observability", "skills": ["Monitoring & Observability"], "milestone": "Instrument latency metrics and alert rules."}
+    ]
+  },
+  {
+    "title": "QA / Automation Engineer",
+    "onet_soc_code": "15-1253.00",
+    "domain_category": "Software Engineering",
+    "description": "Ensures software reliability through structured test strategy, API verification, UI automation, and CI integration.",
+    "riasec_profile": {"R": 0.45, "I": 0.7, "A": 0.2, "S": 0.4, "E": 0.35, "C": 0.9},
+    "aptitude_weights": {"logical": 0.3, "numerical": 0.15, "analytical": 0.25, "verbal": 0.1, "problem_solving": 0.2},
+    "experience_band": "Entry / Fresher",
+    "competencies": [
+      {"skill": "Automated Testing", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Python", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "JavaScript", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "REST APIs", "required": 3.5, "weight": 1.3, "core": true},
+      {"skill": "SQL", "required": 3.0, "weight": 1.1, "core": true},
+      {"skill": "Git & GitHub", "required": 3.5, "weight": 1.0, "core": true},
+      {"skill": "CI/CD", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Technical Writing", "required": 3.5, "weight": 1.0, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Testing Foundations", "skills": ["Automated Testing", "Python", "Technical Writing"], "milestone": "Write a test plan and pytest suite for core features."},
+      {"stage": 2, "title": "API & DB Testing", "skills": ["REST APIs", "SQL"], "milestone": "Verify status codes, auth failures, and DB state."},
+      {"stage": 3, "title": "UI Automation", "skills": ["JavaScript", "Git & GitHub"], "milestone": "Automate login/checkout flows in Playwright or Selenium."},
+      {"stage": 4, "title": "Continuous QA", "skills": ["CI/CD"], "milestone": "Run regression checks automatically on every PR."}
+    ]
+  },
+  {
+    "title": "Cybersecurity Analyst",
+    "onet_soc_code": "15-1212.00",
+    "domain_category": "Cloud & Security",
+    "description": "Protects applications and infrastructure via threat monitoring, vulnerability assessment, and incident response.",
+    "riasec_profile": {"R": 0.55, "I": 0.9, "A": 0.15, "S": 0.3, "E": 0.35, "C": 0.8},
+    "aptitude_weights": {"logical": 0.3, "numerical": 0.15, "analytical": 0.25, "verbal": 0.1, "problem_solving": 0.2},
+    "experience_band": "Entry / Fresher",
+    "competencies": [
+      {"skill": "Cybersecurity Fundamentals", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Computer Networks", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Operating Systems", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Application Security", "required": 3.5, "weight": 1.3, "core": true},
+      {"skill": "SIEM & Incident Response", "required": 3.5, "weight": 1.3, "core": true},
+      {"skill": "Authentication & JWT", "required": 3.5, "weight": 1.1, "core": false},
+      {"skill": "Python", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Technical Writing", "required": 3.0, "weight": 0.9, "core": false}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Systems & Networks", "skills": ["Operating Systems", "Computer Networks"], "milestone": "Inspect packet captures and Linux permissions."},
+      {"stage": 2, "title": "Security Core", "skills": ["Cybersecurity Fundamentals", "Authentication & JWT"], "milestone": "Audit an API for OWASP Top 10 flaws."},
+      {"stage": 3, "title": "AppSec & Labs", "skills": ["Application Security", "Python"], "milestone": "Complete SQLi/XSS remediation exercises."},
+      {"stage": 4, "title": "SOC & Response", "skills": ["SIEM & Incident Response", "Technical Writing"], "milestone": "Write an incident triage report from sample logs."}
+    ]
+  },
+  {
+    "title": "Product Analyst",
+    "onet_soc_code": "13-1111.00",
+    "domain_category": "Data & Analytics",
+    "description": "Evaluates user behavior, funnels, cohorts, and A/B experiments to guide product roadmap decisions.",
+    "riasec_profile": {"R": 0.1, "I": 0.8, "A": 0.45, "S": 0.65, "E": 0.85, "C": 0.7},
+    "aptitude_weights": {"logical": 0.15, "numerical": 0.25, "analytical": 0.3, "verbal": 0.2, "problem_solving": 0.1},
+    "experience_band": "Entry / Fresher",
+    "competencies": [
+      {"skill": "SQL", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "Business Acumen", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Statistics", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Exploratory Data Analysis", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Data Visualization", "required": 3.5, "weight": 1.2, "core": true},
+      {"skill": "Excel", "required": 3.5, "weight": 1.1, "core": true},
+      {"skill": "Python", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Tableau", "required": 3.0, "weight": 1.0, "core": false},
+      {"skill": "Communication", "required": 4.0, "weight": 1.3, "core": true}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Metrics & SQL", "skills": ["SQL", "Business Acumen", "Excel"], "milestone": "Define North Star metric and funnel retention SQL."},
+      {"stage": 2, "title": "Experimentation", "skills": ["Statistics", "Exploratory Data Analysis"], "milestone": "Analyze a simulated A/B test with power & p-value checks."},
+      {"stage": 3, "title": "Dashboards", "skills": ["Data Visualization", "Tableau", "Python"], "milestone": "Build a cohort retention dashboard."},
+      {"stage": 4, "title": "Stakeholder Influence", "skills": ["Communication"], "milestone": "Draft a product recommendation memo with trade-offs."}
+    ]
+  },
+  {
+    "title": "AI Research Intern",
+    "onet_soc_code": "15-1221.00",
+    "domain_category": "AI & Data Science",
+    "description": "Conducts reproducible ML/NLP experiments, literature reviews, ablation studies, and technical paper writing.",
+    "riasec_profile": {"R": 0.35, "I": 1.0, "A": 0.45, "S": 0.3, "E": 0.25, "C": 0.65},
+    "aptitude_weights": {"logical": 0.25, "numerical": 0.25, "analytical": 0.25, "verbal": 0.15, "problem_solving": 0.1},
+    "experience_band": "Internship / Research",
+    "competencies": [
+      {"skill": "Python", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Machine Learning", "required": 4.0, "weight": 1.5, "core": true},
+      {"skill": "Deep Learning", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Natural Language Processing", "required": 3.5, "weight": 1.2, "core": false},
+      {"skill": "Linear Algebra", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Statistics", "required": 4.0, "weight": 1.3, "core": true},
+      {"skill": "Model Evaluation", "required": 4.0, "weight": 1.4, "core": true},
+      {"skill": "Research Methodology", "required": 4.5, "weight": 1.5, "core": true},
+      {"skill": "Technical Writing", "required": 4.0, "weight": 1.2, "core": true}
+    ],
+    "roadmap_stages": [
+      {"stage": 1, "title": "Math Foundations", "skills": ["Linear Algebra", "Statistics", "Python"], "milestone": "Re-implement logistic regression from scratch in NumPy."},
+      {"stage": 2, "title": "Core Modeling", "skills": ["Machine Learning", "Deep Learning", "Natural Language Processing"], "milestone": "Reproduce a published baseline paper cleanly."},
+      {"stage": 3, "title": "Rigorous Evaluation", "skills": ["Model Evaluation", "Research Methodology"], "milestone": "Run an ablation study with fixed seeds and confidence intervals."},
+      {"stage": 4, "title": "Dissemination", "skills": ["Technical Writing"], "milestone": "Write a structured 6-page IEEE-style mini-project report."}
+    ]
+  }
+]

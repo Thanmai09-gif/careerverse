@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Python Foundations Check",
+    "skill_domain": "Python",
+    "difficulty": "medium",
+    "questions": [
+      {"q": "Which built-in structure guarantees unique keys with average O(1) lookup?", "options": ["list", "dict", "tuple", "str"], "correct": 1, "topic": "Data Structures"},
+      {"q": "What does `list(dict.fromkeys(['a','b','a']))` return?", "options": ["['a','b']", "['b','a']", "{'a','b'}", "Error"], "correct": 0, "topic": "Idioms"},
+      {"q": "Which keyword releases a generator value without ending the function?", "options": ["return", "yield", "break", "pass"], "correct": 1, "topic": "Generators"},
+      {"q": "Why use a virtual environment (`venv`)?", "options": ["Speeds up CPU", "Isolates project dependencies", "Replaces Git", "Compiles Python to C"], "correct": 1, "topic": "Tooling"},
+      {"q": "What is the time complexity of checking `x in set_obj` on average?", "options": ["O(n)", "O(log n)", "O(1)", "O(n^2)"], "correct": 2, "topic": "Complexity"}
+    ]
+  },
+  {
+    "title": "SQL Querying & Joins",
+    "skill_domain": "SQL",
+    "difficulty": "medium",
+    "questions": [
+      {"q": "Which clause filters aggregated groups after GROUP BY?", "options": ["WHERE", "HAVING", "ORDER BY", "DISTINCT"], "correct": 1, "topic": "Aggregation"},
+      {"q": "A LEFT JOIN returns:", "options": ["Only matching rows", "All left rows plus matching right rows (NULL if none)", "All right rows only", "Cartesian product always"], "correct": 1, "topic": "Joins"},
+      {"q": "Which window function assigns ranks without gaps after ties?", "options": ["ROW_NUMBER()", "RANK()", "DENSE_RANK()", "NTILE()"], "correct": 2, "topic": "Window Functions"},
+      {"q": "What prevents duplicate emails in PostgreSQL at the DB layer?", "options": ["Comment", "UNIQUE constraint/index", "LIMIT 1", "ORDER BY"], "correct": 1, "topic": "Constraints"},
+      {"q": "Why should foreign keys often be indexed?", "options": ["Faster joins and ON DELETE cascades", "Reduces JSON size", "Replaces primary keys", "Disables transactions"], "correct": 0, "topic": "Indexing"}
+    ]
+  },
+  {
+    "title": "Machine Learning Core",
+    "skill_domain": "Machine Learning",
+    "difficulty": "medium",
+    "questions": [
+      {"q": "Why fit StandardScaler strictly inside a CV Pipeline?", "options": ["Faster plotting", "Prevents data leakage from validation fold", "Increases accuracy always", "Replaces labels"], "correct": 1, "topic": "Data Leakage"},
+      {"q": "Which metric is best for imbalanced binary fraud detection?", "options": ["Raw Accuracy", "F1-score / PR-AUC", "R-squared", "MSE"], "correct": 1, "topic": "Evaluation"},
+      {"q": "XGBoost reduces error primarily by:", "options": ["Averaging independent deep trees", "Sequentially fitting trees to residual gradients", "K-means centroids", "Randomly dropping labels"], "correct": 1, "topic": "Boosting"},
+      {"q": "What does K-Means Silhouette score measure?", "options": ["Train loss", "Cluster cohesion vs separation (-1 to +1)", "Class recall", "R-squared"], "correct": 1, "topic": "Clustering"},
+      {"q": "High train accuracy and low test accuracy indicates:", "options": ["Overfitting", "Underfitting", "Optimal bias-variance", "Clean data"], "correct": 0, "topic": "Generalization"}
+    ]
+  },
+  {
+    "title": "Statistics & Probability",
+    "skill_domain": "Statistics",
+    "difficulty": "medium",
+    "questions": [
+      {"q": "Which measure best represents skewed income data?", "options": ["Mean", "Median", "Range", "Variance"], "correct": 1, "topic": "Descriptive"},
+      {"q": "A p-value of 0.02 at alpha=0.05 suggests:", "options": ["Null hypothesis is 98% true", "Reject null hypothesis at 5% significance level", "Effect size is huge", "Data is invalid"], "correct": 1, "topic": "Inference"},
+      {"q": "Correlation r = 0 guarantees:", "options": ["No relationship of any kind", "No linear relationship", "Independence always", "Negative slope"], "correct": 1, "topic": "Correlation"},
+      {"q": "Precision equals:", "options": ["TP / (TP + FP)", "TP / (TP + FN)", "TN / (TN + FP)", "(TP + TN) / N"], "correct": 0, "topic": "Metrics"},
+      {"q": "Central Limit Theorem states sample means approach:", "options": ["Uniform distribution", "Normal distribution as n grows", "Exponential distribution", "Zero variance"], "correct": 1, "topic": "Distributions"}
+    ]
+  },
+  {
+    "title": "REST APIs & Backend Security",
+    "skill_domain": "REST APIs",
+    "difficulty": "medium",
+    "questions": [
+      {"q": "Which HTTP status indicates authenticated but lacking permission (RBAC)?", "options": ["401", "403", "404", "409"], "correct": 1, "topic": "Auth"},
+      {"q": "Which HTTP status fits registering an already-existing email?", "options": ["200", "400", "409 Conflict", "500"], "correct": 2, "topic": "Status Codes"},
+      {"q": "Why salt passwords with bcrypt?", "options": ["Shorter DB rows", "Defends against rainbow tables and identical-hash leaks", "Allows password recovery", "Speeds up login"], "correct": 1, "topic": "Security"},
+      {"q": "What triggers a browser CORS OPTIONS preflight?", "options": ["Every image load", "Cross-origin requests with non-simple headers/methods (e.g., JSON POST + Bearer)", "SQL queries", "CSS animations"], "correct": 1, "topic": "CORS"},
+      {"q": "Alembic migrations are used to:", "options": ["Train ML models", "Version-control database schema changes", "Minify React bundles", "Embed PDFs"], "correct": 1, "topic": "Migrations"}
+    ]
+  }
+]
