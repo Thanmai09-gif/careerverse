@@ -13,6 +13,7 @@ from sqlalchemy import desc, func, select
 from sqlalchemy.orm import Session, joinedload
 
 from app.ai.gemini_client import (
+    generate_general_tutor_answer,
     generate_grounded_mcqs,
     generate_grounded_rag_answer,
 )
@@ -202,16 +203,14 @@ def rag_chat_query(
             hits = search_user_index(user.id, question, top_k=max(top_k * 2, 8))
 
     if not hits:
-        answer = (
-            "Your uploaded documents do not contain sufficient information to answer this question. "
-            "Please upload a relevant PDF, PPTX, or TXT study file first."
-        )
+        answer, model_used = generate_general_tutor_answer(question)
         return {
             "session_id": str(session_id) if session_id else None,
             "answer": answer,
             "grounded": False,
-            "refused": True,
-            "model_used": "refusal-gate",
+            "refused": False,
+            "answer_mode": "general",
+            "model_used": model_used,
             "citations": [],
             "max_similarity": 0.0,
         }
@@ -266,18 +265,16 @@ def rag_chat_query(
 
     max_sim = ranked_chunks[0]["similarity"] if ranked_chunks else 0.0
     if not ranked_chunks or max_sim < threshold:
-        refused = True
+        # Outside uploaded notes: answer helpfully with Gemini general knowledge, no fake citations.
+        refused = False
         grounded = False
-        model_used = "refusal-gate"
-        answer = (
-            "Your uploaded documents do not contain sufficient information to answer this question "
-            f"(highest retrieval similarity {max_sim:.2f} < threshold {threshold:.2f}). "
-            "Try rephrasing or uploading more relevant material."
-        )
+        answer_mode = "general"
+        answer, model_used = generate_general_tutor_answer(question)
         citations = []
     else:
         refused = False
         grounded = True
+        answer_mode = "notes"
         answer, model_used = generate_grounded_rag_answer(question, ranked_chunks)
         citations = [
             {
@@ -317,6 +314,7 @@ def rag_chat_query(
             "citations": citations,
             "model_used": model_used,
             "refused": refused,
+            "answer_mode": answer_mode,
             "timestamp": now_iso,
         }
     )
@@ -329,6 +327,7 @@ def rag_chat_query(
         "answer": answer,
         "grounded": grounded,
         "refused": refused,
+        "answer_mode": answer_mode,
         "model_used": model_used,
         "citations": citations,
         "max_similarity": max_sim,

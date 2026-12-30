@@ -142,6 +142,37 @@ def generate_grounded_rag_answer(question: str, chunks: list[dict]) -> tuple[str
     )
 
 
+def generate_general_tutor_answer(question: str) -> tuple[str, str]:
+    """Answer questions outside uploaded notes using Gemini general academic knowledge.
+
+    Never fabricates document citations; clearly separated from RAG-grounded replies.
+    """
+    if not is_gemini_configured():
+        return (
+            "This question is not covered in your uploaded notes, and live AI answers "
+            "are currently unavailable. Try uploading notes on this topic or rephrasing.",
+            "general-unavailable",
+        )
+
+    system_prompt = (
+        "You are CareerVerse's helpful, concise academic and career tutor for college students. "
+        "The student's question is outside their currently uploaded study notes, so answer clearly "
+        "and accurately using general knowledge. Use clean formatting and short examples when helpful. "
+        "Do NOT invent page numbers or pretend this came from an uploaded document."
+    )
+    try:
+        answer, model_used = _call_gemini(question, system_instruction=system_prompt)
+        if answer.strip():
+            return answer.strip(), model_used
+    except Exception:
+        logger.exception("Gemini general tutor answer failed.")
+
+    return (
+        "The AI tutor is temporarily busy right now. Please wait a few seconds and try asking again.",
+        "temporary-error",
+    )
+
+
 def _extract_json_block(raw: str) -> str:
     match = re.search(r"```(?:json)?\s*(\{.*\})\s*```", raw, re.DOTALL)
     if match:

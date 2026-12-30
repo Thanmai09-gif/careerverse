@@ -278,8 +278,8 @@ export function LearningStudioPage() {
             <div className="max-h-96 space-y-3 overflow-y-auto rounded-lg bg-white/[0.03] p-4">
               {messages.length === 0 ? (
                 <p className="text-sm text-zinc-400">
-                  Ask a question grounded in your uploaded study notes. Out-of-scope questions are
-                  refused honestly instead of hallucinated.
+                  Ask any question about your uploaded notes—or any general tech/career topic.
+                  Answers from your notes include page citations.
                 </p>
               ) : (
                 messages.map((m, i) => (
@@ -301,9 +301,14 @@ export function LearningStudioPage() {
                         ))}
                       </div>
                     )}
-                    {m.refused && (
-                      <div className="mt-1 text-xs font-medium text-amber-300">
-                        Not covered sufficiently in your uploaded notes.
+                    {m.role === "assistant" && m.answer_mode === "general" && (
+                      <div className="mt-2 border-t border-white/[0.06] pt-1.5 text-[11px] font-medium text-sky-300">
+                        Answered using general AI knowledge (outside your uploaded notes)
+                      </div>
+                    )}
+                    {m.role === "assistant" && m.answer_mode === "notes" && (
+                      <div className="mt-1.5 text-[11px] font-medium text-emerald-300">
+                        Grounded in your uploaded notes
                       </div>
                     )}
                   </div>

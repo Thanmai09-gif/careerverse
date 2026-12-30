@@ -261,14 +261,21 @@ def test_full_closed_loop_four_engines(client: TestClient, db_session, tmp_path)
         assert chat_ok["grounded"] is True
         assert len(chat_ok["citations"]) >= 1
 
-        # Out-of-scope question triggers refusal gate.
-        chat_refuse = client.post(
-            "/api/v1/learning/chat",
-            headers=headers,
-            json={"question": "Explain quantum chromodynamics quarks.", "document_id": doc_id},
-        ).json()
-        assert chat_refuse["refused"] is True
-        assert chat_refuse["grounded"] is False
+        # Out-of-scope question answers via general knowledge mode with NO fake citations.
+        with patch(
+            "app.services.learning_service.generate_general_tutor_answer",
+            return_value=("Quantum chromodynamics studies the strong interaction between quarks.", "gemini-test"),
+        ):
+            chat_general = client.post(
+                "/api/v1/learning/chat",
+                headers=headers,
+                json={"question": "Explain quantum chromodynamics quarks.", "document_id": doc_id},
+            ).json()
+        assert chat_general["grounded"] is False
+        assert chat_general["refused"] is False
+        assert chat_general["answer_mode"] == "general"
+        assert chat_general["citations"] == []
+        assert len(chat_general["answer"]) > 10
 
         # Generate quiz linked to SQL skill -> answer correctly -> Engine 2 SQL jumps to verified!
         qz = client.post(
