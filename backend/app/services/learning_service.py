@@ -155,6 +155,36 @@ def delete_user_document(db: Session, user: User, doc_id: UUID) -> None:
     db.commit()
 
 
+def _reindex_missing_chunks_from_db(
+    db: Session,
+    user: User,
+    document_id: UUID | None = None,
+) -> bool:
+    """Rebuild on-disk vectors from PostgreSQL `document_chunks` after an ephemeral restart."""
+    stmt = (
+        select(DocumentChunk)
+        .join(UploadedDocument, UploadedDocument.id == DocumentChunk.document_id)
+        .where(UploadedDocument.user_id == user.id)
+        .order_by(DocumentChunk.chunk_index)
+    )
+    if document_id is not None:
+        stmt = stmt.where(DocumentChunk.document_id == document_id)
+    db_chunks = list(db.scalars(stmt).all())
+    if not db_chunks:
+        return False
+
+    try:
+        add_chunks_to_user_index(
+            user_id=user.id,
+            chunk_texts=[c.content for c in db_chunks],
+            vector_ids=[int(c.faiss_vector_id) for c in db_chunks],
+        )
+        return True
+    except Exception:
+        logger.exception("Failed to rebuild vector index from DB chunks for user %s", user.id)
+        return False
+
+
 def rag_chat_query(
     db: Session,
     user: User,
@@ -166,6 +196,11 @@ def rag_chat_query(
 ) -> dict:
     """Retrieve relevant chunks, enforce refusal gate, call Gemini, persist session history."""
     hits = search_user_index(user.id, question, top_k=max(top_k * 2, 8))
+    if not hits:
+        # Container restart recovery: rebuild vectors from Neon Postgres chunks automatically.
+        if _reindex_missing_chunks_from_db(db, user, document_id=document_id):
+            hits = search_user_index(user.id, question, top_k=max(top_k * 2, 8))
+
     if not hits:
         answer = (
             "Your uploaded documents do not contain sufficient information to answer this question. "
@@ -195,6 +230,24 @@ def rag_chat_query(
         stmt = stmt.where(DocumentChunk.document_id == document_id)
 
     chunks = list(db.scalars(stmt).all())
+
+    # If the user selected an older document whose vectors were lost on container restart,
+    # rebuild just that document's vectors from PostgreSQL and search again.
+    if not chunks and document_id is not None:
+        if _reindex_missing_chunks_from_db(db, user, document_id=document_id):
+            hits = search_user_index(user.id, question, top_k=max(top_k * 2, 12))
+            hit_scores = {vid: score for vid, score in hits}
+            stmt = (
+                select(DocumentChunk)
+                .options(joinedload(DocumentChunk.document))
+                .join(UploadedDocument, UploadedDocument.id == DocumentChunk.document_id)
+                .where(
+                    UploadedDocument.user_id == user.id,
+                    DocumentChunk.document_id == document_id,
+                    DocumentChunk.faiss_vector_id.in_(list(hit_scores.keys())),
+                )
+            )
+            chunks = list(db.scalars(stmt).all())
     ranked_chunks = sorted(
         (
             {

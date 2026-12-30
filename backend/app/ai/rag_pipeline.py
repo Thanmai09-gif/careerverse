@@ -163,8 +163,10 @@ def add_chunks_to_user_index(
         faiss.write_index(index, str(index_path))
     else:
         old_ids, old_vecs = _load_npz_store(index_path)
-        merged_ids = np.concatenate([old_ids, ids], axis=0)
-        merged_vecs = np.concatenate([old_vecs, vectors], axis=0)
+        new_id_set = set(int(i) for i in ids)
+        keep_mask = np.asarray([int(vid) not in new_id_set for vid in old_ids], dtype=bool)
+        merged_ids = np.concatenate([old_ids[keep_mask], ids], axis=0)
+        merged_vecs = np.concatenate([old_vecs[keep_mask], vectors], axis=0)
         np.savez(index_path, ids=merged_ids, vectors=merged_vecs)
 
     logger.info("Indexed %d chunks into %s", len(chunk_texts), index_path.name)

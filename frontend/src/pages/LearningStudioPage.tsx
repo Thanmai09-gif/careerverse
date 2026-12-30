@@ -107,7 +107,7 @@ export function LearningStudioPage() {
         session_id: sessionId,
       });
       setSessionId(res.session_id);
-      setMessages((m) => [...m, { role: "assistant", ...res }]);
+      setMessages((m) => [...m, { role: "assistant", content: res.answer, ...res }]);
     } catch (e) {
       setErr(extractErrorMessage(e));
     } finally {
@@ -291,7 +291,7 @@ export function LearningStudioPage() {
                         : "max-w-2xl border border-white/[0.08] bg-white/[0.04] text-zinc-100"
                     }`}
                   >
-                    <p className="whitespace-pre-wrap">{m.content}</p>
+                    <p className="whitespace-pre-wrap">{m.content || m.answer}</p>
                     {m.citations?.length > 0 && (
                       <div className="mt-2 border-t border-white/[0.06] pt-2 text-xs text-zinc-400">
                         {m.citations.map((c: any, ci: number) => (
