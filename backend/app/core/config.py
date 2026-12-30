@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     admin_email: str = "admin@careerverse.org"
     admin_password: str = "Admin@CareerVerse2026"
 
+    # Embeddings & Vector Backend ("local" uses sentence-transformers; "gemini" uses cloud API)
+    embedding_provider: str = "local"
+    gemini_embedding_model: str = "gemini-embedding-001"
+    vector_backend: str = "auto"  # "auto" | "faiss" | "numpy"
+
     # Generative AI (Engine 3)
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"

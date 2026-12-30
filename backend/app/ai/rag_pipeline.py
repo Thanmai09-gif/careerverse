@@ -26,14 +26,21 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter  # noqa: E40
 from pptx import Presentation  # noqa: E402
 
 # macOS arm64 note: Homebrew `libomp` (used by xgboost/scikit-learn) conflicts
-# with the bundled `libomp` inside `faiss-cpu` (OMP Error #15). On Linux/Docker,
-# we use FAISS `IndexIDMap2(IndexFlatIP)`; on macOS we persist an exact NumPy
-# float32 cosine matrix (mathematically identical to IndexFlatIP, crash-free).
-USE_FAISS = sys.platform != "darwin"
-if USE_FAISS:
-    import faiss  # noqa: E402
+# with the bundled `libomp` inside `faiss-cpu` (OMP Error #15). On Linux/Docker
+# with `faiss-cpu` installed, we use FAISS `IndexIDMap2(IndexFlatIP)`; on macOS
+# or lean cloud deployments (`VECTOR_BACKEND=numpy`), we persist an exact NumPy
+# float32 cosine matrix (mathematically identical to IndexFlatIP).
+_vec_pref = os.getenv("VECTOR_BACKEND", "auto").lower()
+if _vec_pref == "numpy" or sys.platform == "darwin":
+    USE_FAISS = False
+else:
+    try:
+        import faiss  # noqa: E402
 
-    faiss.omp_set_num_threads(1)
+        faiss.omp_set_num_threads(1)
+        USE_FAISS = True
+    except ImportError:
+        USE_FAISS = False
 
 from app.ai.embeddings import EMBEDDING_DIM, embed_query, embed_texts  # noqa: E402
 from app.core.config import settings  # noqa: E402

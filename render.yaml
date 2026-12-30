@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: careerverse-api
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir -r backend/requirements-cloud.txt
+    startCommand: cd backend && alembic upgrade head && python ../ml/pipelines/seed_database.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: VECTOR_BACKEND
+        value: numpy
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@careerverse.org
+      - key: ADMIN_PASSWORD
+        sync: false

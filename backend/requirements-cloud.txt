@@ -1,0 +1,31 @@
+# ==================================================
+# CareerVerse Cloud Backend Dependencies (Render Free 512 MB RAM)
+# Uses Gemini API for embeddings (`EMBEDDING_PROVIDER=gemini`) instead
+# of local PyTorch/sentence-transformers so peak RAM stays ~180–250 MB.
+# ==================================================
+
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic[email]>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+sqlalchemy>=2.0.35,<3.0.0
+psycopg[binary]>=3.2.0,<4.0.0
+alembic>=1.14.0,<2.0.0
+pyjwt>=2.9.0,<3.0.0
+bcrypt>=4.2.0,<5.0.0
+python-multipart>=0.0.12,<1.0.0
+
+# Lightweight ML & NLP (selected classifier is LogisticRegression -> no xgboost needed)
+numpy>=1.26.0,<3.0.0
+pandas>=2.2.0,<3.0.0
+scikit-learn>=1.5.0,<2.0.0
+joblib>=1.4.0,<2.0.0
+spacy>=3.8.0,<4.0.0
+rapidfuzz>=3.9.0,<4.0.0
+
+# Document parsing, chunking & Gemini cloud AI
+pymupdf>=1.24.0,<2.0.0
+python-pptx>=1.0.0,<2.0.0
+langchain-core>=0.3.0,<1.0.0
+langchain-text-splitters>=0.3.0,<1.0.0
+google-genai>=1.0.0,<2.0.0
