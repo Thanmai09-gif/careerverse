@@ -39,8 +39,23 @@ def is_gemini_configured() -> bool:
     return bool(settings.gemini_api_key and settings.gemini_api_key.strip())
 
 
-def _call_gemini(prompt: str, system_instruction: str | None = None) -> str:
-    """Invoke Gemini with simple exponential backoff for transient quota/rate limits."""
+def _candidate_models() -> list[str]:
+    """Ordered Gemini model candidates so deprecated/unavailable IDs fail over cleanly."""
+    ordered = [
+        settings.gemini_model,
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+    ]
+    return list(dict.fromkeys(m.strip() for m in ordered if m and m.strip()))
+
+
+def _call_gemini(prompt: str, system_instruction: str | None = None) -> tuple[str, str]:
+    """Invoke Gemini across active Flash models with backoff for 429/503/404 errors.
+
+    Returns `(response_text, model_used)`.
+    """
     from google import genai
     from google.genai import types
 
@@ -51,25 +66,43 @@ def _call_gemini(prompt: str, system_instruction: str | None = None) -> str:
     )
 
     last_exc: Exception | None = None
-    for attempt in range(3):
-        try:
-            response = client.models.generate_content(
-                model=settings.gemini_model,
-                contents=prompt,
-                config=config,
-            )
-            return response.text or ""
-        except Exception as exc:
-            last_exc = exc
-            if "429" in str(exc) or "503" in str(exc):
-                sleep_s = 1.5 * (2**attempt)
-                logger.warning(
-                    "Gemini transient error (attempt %d), retrying in %.1fs", attempt + 1, sleep_s
+    for model_name in _candidate_models():
+        for attempt in range(2):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config,
                 )
-                time.sleep(sleep_s)
-                continue
-            raise
-    raise RuntimeError(f"Gemini call failed after retries: {last_exc}")
+                return (response.text or ""), model_name
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc)
+                # Deprecated / unknown model -> immediately try next candidate.
+                if "404" in msg or "NOT_FOUND" in msg or "not found" in msg.lower():
+                    logger.warning("Gemini model %s unavailable (%s); trying next.", model_name, msg[:120])
+                    break
+                if "429" in msg or "503" in msg:
+                    sleep_s = 1.0 * (attempt + 1)
+                    logger.warning(
+                        "Gemini transient error on %s (attempt %d), retrying in %.1fs",
+                        model_name,
+                        attempt + 1,
+                        sleep_s,
+                    )
+                    time.sleep(sleep_s)
+                    continue
+                raise
+    raise RuntimeError(f"All Gemini candidate models failed: {last_exc}")
+
+
+def _format_excerpt_answer(chunks: list[dict], note: str | None = None) -> str:
+    preview = "\n\n".join(
+        f"**{c['filename']} — Page/Slide {c['page_or_slide_num']}**\n{c['content'][:450]}"
+        for c in chunks[:3]
+    )
+    header = note or "Here are the most relevant sections from your uploaded notes:"
+    return f"{header}\n\n{preview}"
 
 
 def generate_grounded_rag_answer(question: str, chunks: list[dict]) -> tuple[str, str]:
@@ -84,12 +117,7 @@ def generate_grounded_rag_answer(question: str, chunks: list[dict]) -> tuple[str
     context_text = "\n\n---\n\n".join(context_blocks)
 
     if not is_gemini_configured():
-        preview = "\n\n".join(
-            f"**{c['filename']} — Page {c['page_or_slide_num']}**\n{c['content'][:420]}"
-            for c in chunks[:3]
-        )
-        answer = f"Here are the most relevant sections from your uploaded notes:\n\n{preview}"
-        return answer, "document-excerpts"
+        return _format_excerpt_answer(chunks), "document-excerpts"
 
     system_prompt = (
         "You are CareerVerse's grounded academic tutor. Answer ONLY using the provided context excerpts. "
@@ -98,8 +126,20 @@ def generate_grounded_rag_answer(question: str, chunks: list[dict]) -> tuple[str
         "this question.' Never fabricate facts."
     )
     user_prompt = f"CONTEXT EXCERPTS:\n{context_text}\n\nSTUDENT QUESTION:\n{question}"
-    answer = _call_gemini(user_prompt, system_instruction=system_prompt)
-    return answer.strip(), settings.gemini_model
+    try:
+        answer, model_used = _call_gemini(user_prompt, system_instruction=system_prompt)
+        if answer.strip():
+            return answer.strip(), model_used
+    except Exception:
+        logger.exception("Gemini RAG synthesis failed; returning grounded document excerpts.")
+
+    return (
+        _format_excerpt_answer(
+            chunks,
+            note="Showing the most relevant cited sections from your uploaded notes:",
+        ),
+        "document-excerpts",
+    )
 
 
 def _extract_json_block(raw: str) -> str:
@@ -177,9 +217,16 @@ def generate_grounded_mcqs(
         '"difficulty": "medium", "source_page": 1}]}\n\n'
         f"STUDY MATERIAL:\n{context_text}"
     )
-    raw = _call_gemini(
-        prompt,
-        system_instruction="You generate strictly source-grounded academic MCQs as pure JSON.",
-    )
-    parsed = GeneratedQuizPayload.model_validate(json.loads(_extract_json_block(raw)))
-    return parsed.questions[:num_questions], settings.gemini_model
+    try:
+        raw, model_used = _call_gemini(
+            prompt,
+            system_instruction="You generate strictly source-grounded academic MCQs as pure JSON.",
+        )
+        parsed = GeneratedQuizPayload.model_validate(json.loads(_extract_json_block(raw)))
+        return parsed.questions[:num_questions], model_used
+    except Exception:
+        logger.exception("Gemini MCQ generation failed; returning grounded fallback quiz.")
+        return (
+            _build_extractive_fallback_mcqs(chunks, num_questions, difficulty),
+            "document-grounded-quiz",
+        )

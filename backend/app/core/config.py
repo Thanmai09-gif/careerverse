@@ -59,7 +59,7 @@ class Settings(BaseSettings):
 
     # Generative AI (Engine 3)
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.6-flash"
 
     @field_validator("database_url")
     @classmethod
